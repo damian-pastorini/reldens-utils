@@ -592,6 +592,11 @@ class TestEventsManager
             emitter.prependOnce('check-test', () => {});
 
             this.assert(4 === checkCount, 'Should call checkMemoryLeaks on all listener methods');
+
+            emitter.emit('check-test');
+            emitter.emitSync('check-test');
+
+            this.assert(4 === checkCount, 'Should not call checkMemoryLeaks when an event is emitted');
         });
     }
 
